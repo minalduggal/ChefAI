@@ -59,7 +59,7 @@ try:
     client = Groq(api_key=api_key)
 
 except Exception:
-    st.error("Groq API key not found. " "Please check .streamlit/secrets.toml")
+    st.error("Groq API key not found. Please check your Streamlit Cloud Secrets.")
     st.stop()
 
 # INPUT SECTION
