@@ -1,13 +1,9 @@
 import streamlit as st
 from groq import Groq
 
-# PAGE CONFIGURATION
-
 st.set_page_config(
     page_title="ChefAI - Custom Recipe Generator", page_icon="🍳", layout="wide"
 )
-
-# CUSTOM CSS
 
 st.markdown(
     """
@@ -45,7 +41,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# HEADER
+#Header
 st.markdown('<div class="main-title">🍳 ChefAI</div>', unsafe_allow_html=True)
 
 st.markdown(
@@ -53,7 +49,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# API CONNECTION
+#API connection
 try:
     api_key = st.secrets["GROQ_API_KEY"]
     client = Groq(api_key=api_key)
@@ -62,7 +58,7 @@ except Exception:
     st.error("Groq API key not found. Please check your Streamlit Cloud Secrets.")
     st.stop()
 
-# INPUT SECTION
+#Input section
 st.header("🥕 Create Your Recipe")
 
 col1, col2 = st.columns(2)
@@ -95,7 +91,7 @@ with col2:
         "✨ Additional Preference", placeholder="Example: spicy, healthy, high protein"
     )
 
-# GENERATE RECIPE
+# Recipe generation
 if st.button("✨ Generate Recipe", type="primary"):
 
     if not ingredients.strip():
@@ -103,12 +99,12 @@ if st.button("✨ Generate Recipe", type="primary"):
         st.warning("Please enter at least one ingredient.")
 
     else:
-
+#Available ingrediants we specify phle s
         prompt = f"""
         You are ChefAI, an expert chef and personalized recipe assistant.
         Create ONE practical recipe using the following requirements.
         
-        Available ingredients:
+        Available ingredients: 
         {ingredients}
 
         Cuisine:
@@ -176,7 +172,7 @@ if st.button("✨ Generate Recipe", type="primary"):
 
                 recipe = response.choices[0].message.content
 
-                # Store recipe for modification
+                # Store recipe for modification (as feedback )
                 st.session_state["recipe"] = recipe
 
                 st.success("🎉 Your personalized recipe is ready!")
@@ -185,7 +181,6 @@ if st.button("✨ Generate Recipe", type="primary"):
 
                 st.error(f"Something went wrong: {e}")
 
-# DISPLAY RECIPE
 if "recipe" in st.session_state:
 
     st.markdown("---")
@@ -198,7 +193,7 @@ if "recipe" in st.session_state:
 
     st.markdown("</div>", unsafe_allow_html=True)
 
-    # MODIFY RECIPE
+    #for modification
     st.markdown("---")
 
     st.header("✨ Modify Your Recipe")
@@ -268,7 +263,6 @@ if "recipe" in st.session_state:
 
                     st.error(f"Something went wrong: {e}")
 
-# FOOTER
 st.markdown("---")
 
 st.caption("🍳 ChefAI | MINAL DUGGAL")
